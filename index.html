@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%237c5cf0'/%3E%3Cstop offset='50%25' stop-color='%23a78bfa'/%3E%3Cstop offset='100%25' stop-color='%2360a5fa'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial Narrow,Arial,Helvetica,sans-serif' font-weight='900' font-size='36' fill='url(%23g)' stroke='url(%23g)' stroke-width='1'%3ECV%3C/text%3E%3C/svg%3E">
+<title>Candelaria Villalba | CV</title>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --border: #1e3a5f;
+    --accent: #00d4ff;
+    --accent2: #0066cc;
+    --text: #e8eaf0;
+    --text-muted: #8892a4;
+    --prov-base: #1a3a5c;
+    --prov-hover: #2563a8;
+    /* Variables que usa el resto del CSS y no estaban definidas */
+    --line: rgba(167,139,250,0.22);
+    --muted: #8892a4;
+    --surface-2: #1a2235;
+    --grad: linear-gradient(90deg, #7C3AED 0%, #7A2FE0 40%, #8A24C8 75%, #A21CAF 100%);
+    --purple: #8b5cf6;
+    --purple-light: #c4b5fd;
+    --coral: #fb7185;
+    --teal: #2dd4bf;
+    --blue: #60a5fa;
+    --amber: #f6c05b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+  }
+  /* Gradiente de luz fijo: los bloques transparentes lo muestran continuo */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(60% 45% at 85% 10%, rgba(139,92,246,0.30), transparent 70%),
+      radial-gradient(50% 40% at 10% 45%, rgba(96,165,250,0.16), transparent 70%),
+      radial-gradient(60% 45% at 80% 85%, rgba(139,92,246,0.22), transparent 70%),
+      radial-gradient(45% 35% at 15% 100%, rgba(167,139,250,0.14), transparent 70%);
+  }
+  a { color: inherit; }
+
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 6%; }
+  section { padding: 100px 0; }
+
+  h1, h2, h3 { font-weight: 800; line-height: 1.12; }
+  h2 {
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    text-align: center;
+    margin-bottom: 52px;
+  }
+
+  h3 {
+    font-family: "Google Sans", "Segoe UI", system-ui, sans-serif;
+    font-style: normal;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+  }
+
+  /* Acento con degradado (títulos y nombre), arranca en blanco y termina en violeta oscuro */
+
+  .acento {
+    background: linear-gradient(90deg, #7C3AED 0%, #7A2FE0 40%, #8A24C8 75%, #A21CAF 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  /* ---------- Animación al hacer scroll ---------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+  .reveal-delay-1 { transition-delay: 0.15s; }
+  .reveal-delay-2 { transition-delay: 0.3s; }
+  .reveal-delay-3 { transition-delay: 0.45s; }
+
+  /* ---------- Botones ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border: 2px solid transparent;
+    background:
+      linear-gradient(var(--surface-2), var(--surface-2)) padding-box,
+      var(--grad) border-box;
+    color: var(--text);
+    transition: all 0.3s ease;
+  }
+  .btn:hover { 
+    background: var(--grad);
+    background-origin: border-box; }
+  .btn.primary {
+    background: var(--grad);
+    background-origin: border-box;
+    border-color: transparent;
+    color: #fff;
+  }
+  .btn.primary:hover { 
+     background:
+      linear-gradient(#0b0b12, #0b0b12) padding-box,
+      var(--grad) border-box;
+    border: 2px solid transparent;
+    color: #f2f2f7;
+    filter: none; }
+  .btn-row { display: flex; gap: 14px; flex-wrap: wrap; }
+
+
+/* Al pasar el mouse por "Contacto", "Ver proyectos" toma el estilo de Contacto en reposo */
+  .btn-row:has(.btn:not(.primary):hover) .btn.primary {
+    background:
+      linear-gradient(var(--surface-2), var(--surface-2)) padding-box,
+      var(--grad) border-box;
+    border: 2px solid transparent;
+    color: var(--text);
+  }
+
+  /* ---------- Nav ---------- */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(11,11,18,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+    gap: 20px;
+  }
+  .logo { font-weight: 800; font-size: 1.05rem; text-decoration: none; letter-spacing: -0.02em; }
+  .logo span { color: var(--purple-light); }
+  .nav-links { display: flex; gap: 28px; font-size: 0.9rem; color: var(--muted); }
+  .nav-links a { text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: #b67bed; }
+  .nav-btn {
+    padding: 7px 16px;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    background: var(--grad);
+    background-origin: border-box;
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .nav-btn:hover {
+    background:
+      linear-gradient(#0b0b12, #0b0b12) padding-box,
+      var(--grad) border-box;
+    border: 2px solid transparent;
+    color: #f2f2f7;
+    filter: none;
+  }
+  /* ---------- Hero ---------- */
+  .hero { padding: 90px 0 50px; }
+  .hero h1 {
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    letter-spacing: 0.03em;
+    line-height: 1;
+    margin-bottom: 24px;
+  }
+  .hero h1 .acento { display: block; }
+  .hero .tagline { font-size: 1.15rem; color: var(--muted); max-width: 640px; margin-bottom: 14px; }
+  .hero .meta { font-size: 0.9rem; color: var(--muted); margin-bottom: 34px; }
+
+  /* ---------- Datos destacados ---------- */
+  .stats { padding: 0 0 100px; }
+  .stats-row {
+    display: grid;
+    grid-template-columns: 1.2fr 1px 1.1fr 1px 1fr;
+    align-items: center;
+    gap: 36px;
+  }
+  .stat-divider { align-self: stretch; background: var(--line); }
+  .stat-num {
+    display: inline-block;
+    font-size: clamp(3.2rem, 5.6vw, 4.8rem);
+    font-weight: 800;
+    white-space: nowrap;
+    line-height: 1.05;
+    margin-bottom: 8px;
+    transition: opacity 1.2s ease;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat-num[data-count="150"] { font-size: clamp(4rem, 8vw, 6.8rem) } [data-count="65"] { font-size: clamp(4rem, 8vw, 6.8rem); }
+  .stat p { color: var(--muted); font-size: 0.95rem; max-width: 300px; }
+  .stat-link h3 { font-size: 1.5rem; margin-bottom: 14px; }
+  .stat-link .btn { font-size: 0.88rem; padding: 9px 18px; background: var(--grad); background-origin: border-box; border-color: transparent; color: #fff; }
+  .stat-link .btn:hover {
+    background:
+      linear-gradient(#0b0b12, #0b0b12) padding-box,
+      var(--grad) border-box;
+    border: 2px solid transparent;
+    color: #f2f2f7;
+  }
+  @media (max-width: 700px) {
+    .stats-row { grid-template-columns: 1fr; gap: 28px; }
+    .stat-divider { width: 100%; height: 1px; }
+  }
+
+  /* ---------- Sobre mí + Habilidades ---------- */
+  .about-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 50px;
+    backdrop-filter: blur(6px);
+  }
+  .about-card > div:first-child {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .about-card h3 { font-size: 1.6rem; margin-bottom: 16px; }
+  .about-card p { color: var(--muted); font-size: 0.98rem; margin-bottom: 14px; }
+  .about-card p strong { color: var(--text); font-weight: 600; }
+
+  .foto-marco {
+    width: 190px;
+    height: 190px;
+    padding: 3px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #7C3AED 0%, #7A2FE0 40%, #8A24C8 75%, #A21CAF 100%);
+    margin-bottom: 26px;
+    align-self: flex-start;
+  }
+  .foto-marco img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 12%;
+    border-radius: 50%;
+    background: var(--bg);
+  }
+  .sobre-texto {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .bar-row {
+  display: grid;
+  grid-template-columns: 32px 150px 1fr;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 14px;
+  font-size: 0.9rem;
+  color: var(--text);
+  }
+  
+  .bar {
+    height: 8px;
+    border-radius: 99px;
+    background: rgba(255,255,255,0.08);
+    overflow: hidden;
+  }
+  .bar span {
+    display: block;
+    height: 100%;
+    width: var(--w);
+    border-radius: 99px;
+    background: linear-gradient(90deg, #7C3AED 0%, #7A2FE0 40%, #8A24C8 75%, #A21CAF 100%);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 1.2s ease 0.3s;
+  }
+  .reveal.visible .bar span { transform: scaleX(1); }
+
+  /* ---------- Bloques con íconos (servicios y proyectos) ---------- */
+  .icon-lit {
+    position: relative;
+    width: fit-content;
+    height: auto;
+    margin: 0 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .icon-lit svg {
+    width: 40px;
+    height: 40px;
+    fill: none;
+    stroke: url(#luz);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* ---------- Tarjetas (servicios y proyectos) ---------- */
+  #servicios .grid,
+  #proyectos .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    backdrop-filter: blur(6px);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+  }
+  .card:hover { transform: translateY(-6px); border-color: #a78bfa !important; }
+  .card h3 { font-size: 1.4rem; margin-bottom: 10px; }
+  .card p { color: var(--muted); font-size: 0.93rem; flex-grow: 1; margin-bottom: 22px; }
+  .card .btn { align-self: flex-start; font-size: 0.88rem; padding: 9px 18px; }
+  .card.proximamente { border-style: dashed; }
+  .badge-proximamente {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(196,181,253,0.14);
+    color: var(--purple-light);
+    margin-bottom: 14px;
+    align-self: flex-start;
+  }
+
+  /* Botones de proyectos: gradiente en reposo, negro con borde degradado al pasar */
+  .card .btn {
+    background: var(--grad);
+    background-origin: border-box;
+    border-color: transparent;
+    color: #fff;
+  }
+  .card .btn:hover {
+    background:
+      linear-gradient(#0b0b12, #0b0b12) padding-box,
+      var(--grad) border-box;
+    border: 2px solid transparent;
+    color: #f2f2f7;
+    filter: none;
+  }
+
+  /* ---------- Experiencia (línea de tiempo) ---------- */
+  .timeline { position: relative; max-width: 900px; margin: 0 auto; padding-left: 40px; }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, rgba(109,40,217,0.8), rgba(127,36,203,0.6), rgba(162,28,175,0.4));
+  }
+  .timeline-item {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 28px 30px;
+    margin-bottom: 22px;
+    backdrop-filter: blur(6px);
+    transition: opacity 0.8s ease, transform 0.8s ease, border-color 0.3s;
+  }
+  /* aparecen de a uno, entrando desde la izquierda */
+  .timeline-item.reveal { transform: translateX(-30px); }
+  .timeline-item.reveal.visible { transform: none; }
+  .timeline-item:hover { border-color: rgba(139,92,246,0.5); }
+  .timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -41px;
+    top: 34px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #7C3AED 0%, #7A2FE0 40%, #8A24C8 75%, #A21CAF 100%);
+    box-shadow: 0 0 0 5px var(--bg), 0 0 14px rgba(144,32,189,0.6);
+    transform: scale(0);
+    transition: transform 0.5s cubic-bezier(.3,1.6,.5,1) 0.3s;
+  }
+  .timeline-item.visible::before { transform: scale(1); }
+  .fecha {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--dot, var(--purple-light));
+  }
+  .timeline-item h3 { font-size: 1.5rem; margin: 8px 0 4px; }
+  .timeline-item .lugar { color: var(--muted); font-size: 0.92rem; margin-bottom: 12px; }
+  .timeline-item ul { padding-left: 20px; color: var(--muted); font-size: 0.95rem; }
+  .timeline-item li { margin-bottom: 4px; }
+  .tag-actual {
+    display: inline-block;
+    font-size: 0.7rem;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(244,114,182,0.16);
+    color: #f9a8d4;
+    margin-left: 8px;
+    vertical-align: middle;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  /* ---------- Cómo trabajo: bloques con conectores ---------- */
+  .proceso {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+  }
+  .paso {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 30px 26px;
+    text-align: center;
+    backdrop-filter: blur(6px);
+  }
+  .paso .icon-lit { margin: 0 auto 18px; }
+  .paso h3 { font-size: 1.3rem; margin: 14px 0 8px; }
+  .paso p { color: var(--muted); font-size: 0.9rem; }
+  .paso + .paso::before {
+    content: "";
+    position: absolute;
+    left: -22px;
+    width: 22px;
+    top: 62px;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(167,139,250,0.4), rgba(167,139,250,0.9));
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.7s ease 0.5s;
+  }
+  .paso.visible + .paso::before { transform: scaleX(1); }
+
+  /* ---------- Formación ---------- */
+  .formacion-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 22px;
+  }
+  .edu-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 28px;
+    backdrop-filter: blur(6px);
+  }
+  /* Fechas / rótulos de Experiencia y Formación: texto con degradado */
+  .timeline-item .fecha:not(:has(.tag-actual)),
+  .timeline-item .fecha-grad,
+  .edu-card .fecha {
+    background: var(--grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+  .edu-card h3 { margin: 10px 0 8px; font-size: 1.5rem; }
+  .edu-card p { color: var(--muted); font-size: 0.93rem; }
+  .idiomas { text-align: center; margin-top: 32px; color: var(--muted); }
+  .idiomas strong { color: var(--text); }
+
+  /* ---------- Bloque final ---------- */
+  .cta {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(60% 90% at 90% 0%, rgba(139,92,246,0.22), transparent 70%),
+      radial-gradient(50% 80% at 0% 100%, rgba(96,165,250,0.10), transparent 70%),
+      rgba(12,12,20,0.85);
+    border: 1px solid var(--line);
+    border-radius: 26px;
+    padding: 64px 56px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 36px;
+    flex-wrap: wrap;
+  }
+  .cta h2 {
+    text-align: left;
+    color: var(--text);
+    margin-bottom: 12px;
+    font-size: clamp(2.2rem, 4vw, 3rem);
+  }
+  .cta p { color: var(--muted); max-width: 460px; }
+  .cta-links { display: flex; flex-direction: column; gap: 12px; position: relative; z-index: 1; }
+  .cta .btn { justify-content: center; }
+  .cta .btn:first-child {
+    background: var(--grad);
+    background-origin: border-box;
+    border-color: transparent;
+    color: #fff;
+  }
+  .cta .btn:first-child:hover {
+    background:
+      linear-gradient(#0b0b12, #0b0b12) padding-box,
+      var(--grad) border-box;
+    border: 2px solid transparent;
+    color: #f2f2f7;
+  }
+  /* Al pasar el mouse por "WhatsApp", "Enviar email" pierde el relleno y queda solo con borde (igual que "Ver proyectos" al pasar por "Contacto") */
+  .cta-links:has(.btn:not(:first-child):is(:hover, :focus-visible)) .btn:first-child {
+    background:
+      linear-gradient(var(--surface-2), var(--surface-2)) padding-box,
+      var(--grad) border-box;
+    border: 2px solid transparent;
+    color: var(--text);
+  }
+  .cta .sec { color: var(--muted); text-decoration: none; font-size: 0.70rem; text-align: center; }
+  .cta .sec:hover { color: #a855f7; text-decoration: underline; }
+
+  /* ---------- Footer ---------- */
+  footer { border-top: 1px solid var(--line); padding: 60px 0 36px; }
+  .foot-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+  }
+  .foot-grid p { color: var(--muted); font-size: 0.9rem; margin-top: 10px; max-width: 320px; }
+  .foot-grid h4 { font-size: 0.85rem; margin-bottom: 12px; }
+  .foot-grid a { display: block; color: var(--muted); text-decoration: none; font-size: 0.9rem; margin-bottom: 8px; }
+  .foot-grid a:hover { color: var(--text); }
+  .copy { text-align: center; color: var(--muted); font-size: 0.82rem; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px) {
+    .about-card { grid-template-columns: 1fr; gap: 40px; padding: 36px; }
+    .proceso { grid-template-columns: repeat(2, 1fr); }
+    .paso + .paso::before { display: none; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 700px) {
+    section { padding: 70px 0; }
+    .hero { padding: 60px 0 30px; }
+    .about-card { padding: 26px; }
+    .bar-row { grid-template-columns: 120px 1fr; }
+    #servicios .grid, #proyectos .grid { grid-template-columns: 1fr; }
+    .proceso { grid-template-columns: 1fr; }
+    .cta { padding: 40px 28px; }
+    .cta h2 { text-align: center; }
+    .cta p { margin-left: auto; margin-right: auto; text-align: center; }
+    .cta-links { width: 100%; }
+    .foot-grid { grid-template-columns: 1fr; text-align: center; }
+    .foot-grid p { margin-left: auto; margin-right: auto; }
+  }
+    .app-ico {
+    flex: 0 0 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--c);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    
+    }
+
+    .titulo-glow {
+  position: relative;
+  isolation: isolate;
+    }
+
+
+  /* ---------- Recuadros con efecto vidrio ---------- */
+  .about-card,
+  .card,
+  .paso,
+  .timeline-item,
+  .edu-card {
+    background:
+      linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 45%, rgba(139,92,246,0.05) 100%),
+      rgba(8,10,20,0.38);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    backdrop-filter: blur(18px) saturate(150%);
+    border: 1px solid rgba(255,255,255,0.11);
+    box-shadow:
+      0 10px 34px rgba(0,0,0,0.35),
+      inset 0 1px 0 rgba(255,255,255,0.12),
+      inset 0 -1px 0 rgba(255,255,255,0.03);
+  }
+  .cta {
+    background:
+      radial-gradient(60% 90% at 90% 0%, rgba(139,92,246,0.22), transparent 70%),
+      radial-gradient(50% 80% at 0% 100%, rgba(96,165,250,0.12), transparent 70%),
+      linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01)),
+      rgba(8,10,20,0.38);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    backdrop-filter: blur(18px) saturate(150%);
+    border: 1px solid rgba(255,255,255,0.11);
+    box-shadow:
+      0 10px 34px rgba(0,0,0,0.35),
+      inset 0 1px 0 rgba(255,255,255,0.12);
+  }
+</style>
+</head>
+<body>
+
+<!-- Degradado compartido para los trazos de los íconos -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="luz" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="24" y2="24">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="40%" stop-color="#7A2FE0"/>
+      <stop offset="75%" stop-color="#8A24C8"/>
+      <stop offset="100%" stop-color="#A21CAF"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<!-- ============ NAV ============ -->
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#">Candelaria <span>Villalba</span></a>
+    <div class="nav-links">
+      <a href="#sobre">Sobre mí</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#experiencia">Experiencia</a>
+      <a href="#formacion">Formación</a>
+    </div>
+    <a class="nav-btn" href="#contacto">Contacto</a>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+
+<header class="hero">
+  <div class="wrap reveal">
+    <h1><span class="acento">Candelaria Villalba</span></h1>
+    <p class="tagline">Comunicación política estratégica: entender antes de comunicar</p>
+    <p class="meta" style="font-style: italic;"> Córdoba, Argentina · Tesista en Ciencia Política (UNC)</p>
+    <div class="btn-row">
+      <a class="btn primary" href="#proyectos">Ver proyectos →</a>
+      <a class="btn" href="#contacto">Contacto</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ SOBRE MÍ + HABILIDADES ============ -->
+<section id="sobre" style="padding-top: 100px;">
+  <div class="wrap">
+    <div class="about-card reveal">
+      <div>
+        <div class="foto-marco">
+          <img src="foto.jpeg" alt="Candelaria Villalba">
+        </div>
+        <div class="sobre-texto">
+          <h3><span class="acento">Sobre mí</span></h3>
+          <p>Soy tesista de la Licenciatura en Ciencia Política.<br> Trabajo en <strong>comunicación, diseño gráfico con sensibilidad política y desarrollo de contenidos</strong>.<br>Mi recorrido integra: comunicación, análisis político y herramientas digitales.<br>Actualmente estoy profundizando en <strong>ciencia de datos e inteligencia territorial</strong>, para comprender mejor la realidad, construyendo <strong>estrategias basadas en información.</strong></p>
+        </div>
+      </div>
+      <div>
+        <h3 style="margin-bottom: 22px;"><span class="acento">Habilidades</span></h3>
+            <div class="bar-row"><span class="app-ico" style="--c:#7C3AED">Cn</span><span>Canva</span><div class="bar"><span style="--w: 100%"></span></div></div>
+            <div class="bar-row"><span class="app-ico" style="--c:#8136E5">Fg</span><span>Figma</span><div class="bar"><span style="--w: 100%"></span></div></div>
+            <div class="bar-row"><span class="app-ico" style="--c:#8632DE">CC</span><span>CapCut</span><div class="bar"><span style="--w: 100%"></span></div></div>
+            <div class="bar-row"><span class="app-ico" style="--c:#8A2FD6">H5</span><span>HTML</span><div class="bar"><span style="--w: 75%"></span></div></div>
+            <div class="bar-row"><span class="app-ico" style="--c:#8F2BCE">C3</span><span>CSS</span><div class="bar"><span style="--w: 60%"></span></div></div>
+            <div class="bar-row"><span class="app-ico" style="--c:#9427C6">Xl</span><span>Excel avanzado</span><div class="bar"><span style="--w: 80%"></span></div></div>
+            <div class="bar-row"><span class="app-ico" style="--c:#9824BE">Pd</span><span>Pandas</span><div class="bar"><span style="--w: 70%"></span></div></div>
+            <div class="bar-row"><span class="app-ico" style="--c:#9D20B7">Py</span><span>Python</span><div class="bar"><span style="--w: 40%"></span></div></div>
+            <div class="bar-row"><span class="app-ico" style="--c:#A21CAF">SQ</span><span>SQL</span><div class="bar"><span style="--w: 30%"></span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICIOS ============ -->
+<section id="servicios" style="padding-top: 0;">
+  <div class="wrap">
+    <h2 class="reveal"><span class="acento">Servicios</span></h2>
+    <div class="grid">
+
+      <div class="card reveal" style="--c: var(--purple-light)">
+        <div class="icon-lit">
+            <svg viewBox="0 0 24 24">
+                <path d="M12 3a9 9 0 1 0 0 18h1a2.5 2.5 0 0 0 1.8-4.2 1.5 1.5 0 0 1 1.1-2.8H18a3 3 0 0 0 3-3c0-4.4-4-8-9-8Z"/>
+                <circle cx="7.5" cy="10" r="1"/>
+                <circle cx="10.5" cy="6.5" r="1"/>
+                <circle cx="15" cy="7.5" r="1"/>
+            </svg>
+        </div>
+        <h3>Diseño gráfico</h3>
+        <p>Identidad visual, placas, logos, manuales de marca y piezas para redes, con mirada política.</p>
+      </div>
+
+      <div class="card reveal reveal-delay-1" style="--c: var(--coral)">
+        <div class="icon-lit">
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>
+        </div>
+        <h3>Edición de reels y shorts</h3>
+        <p>Edición de video para las distintas redes sociales, con hooks, subtítulos y gráficas dinámicas.</p>
+      </div>
+
+      <div class="card reveal reveal-delay-2" style="--c: var(--blue)">
+        <div class="icon-lit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 10v4h4l11 5V5L7 10H3Z"/>
+                <path d="M7 14l2 6h4l-3-5"/>
+                <path d="M21 9l-1.5 1"/>
+                <path d="M21 15l-1.5-1"/>
+             </svg>
+        </div>
+        <h3>Comunicación política</h3>
+        <p>Estrategia de mensajes basadas en datos y contenidos para figuras públicas.</p>
+      </div>
+
+      <div class="card reveal reveal-delay-3" style="--c: var(--teal)">
+        <div class="icon-lit">
+          <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+        </div>
+        <h3>Datos y mapas</h3>
+        <p>Recolección, procesamiento y visualización de datos sociales, territoriales y electorales.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ DATOS DESTACADOS ============ -->
+
+<section class="stats">
+  <div class="wrap">
+    <div class="stats-row">
+      <div class="stat reveal">
+        <span class="stat-num acento" data-count="150" data-suffix="%">150%</span>
+        <p>Crecimiento en la última cuenta política manejada</p>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat reveal reveal-delay-1">
+        <span class="stat-num acento" data-count="65" data-prefix="+" data-suffix="k">+65k</span>
+        <p>Visualizaciones orgánicas en 21 posteos de una cuenta política recién creada</p>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat stat-link reveal reveal-delay-2">
+        <h3>Buenas prácticas de comunicación</h3>
+        <a class="btn" href="buenas-practicas.html">Leer más →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROYECTOS ============ -->
+ 
+<section class="proyectos" id="proyectos" style="padding-top: 0;">
+  <div class="wrap">
+    <h2 class="reveal"><span class="acento">Proyectos</span></h2>
+    <div class="grid">
+
+      <div class="card reveal" style="--c: var(--teal)">
+        <div class="icon-lit">
+          <svg viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>
+        </div>
+        <h3 class="titulo-glow"><span style="color: #ffffff;">Mapa electoral de Córdoba</span></h3>
+        <p>Resultados de gobernador y vicegobernador de la provincia de Córdoba, 2011–2023. Datos recogidos con un script de Python y procesados en Excel.</p>
+        <a class="btn" href="mapa-electoral-cordoba.html">Ver mapa electoral →</a>
+      </div>
+
+      <div class="card reveal reveal-delay-2" style="--c: var(--purple-light)">
+        <div class="icon-lit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="3.5"/>
+                <path d="M4.5 21a7.5 7.5 0 0 1 15 0"/>
+            </svg>
+             
+        </div>
+
+          <h3 class="titulo-glow"><span style="color: #ffffff;">Electores por Seccional</span></h3>
+          <p>Herramienta de análisis electoral que permite visualizar la distribución territorial del voto, consultar la evolución del electorado por seccional y estimar la cantidad de votantes según distintos escenarios de participación.</p>
+          <a class="btn" href="electores-evolucion.html">Ver electores por seccional →</a>
+      </div>
+      
+      <div class="card reveal reveal-delay-1" style="--c: var(--blue)">
+        <div class="icon-lit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9L12 4L21 9H3Z"/>
+              <path d="M5 11V19M9.5 11V19M14.5 11V19M19 11V19"/>
+              <path d="M3 19H21"/>
+          </svg>
+        </div>
+
+        <h3 class="titulo-glow"><span style="color: #f6f6f6;">Mapa de gobernadores</span></h3>
+        <p>Visualización de los gobernadores de Córdoba a lo largo del tiempo, con datos procesados en Excel y presentados en formato web</p>
+        <a class="btn" href="mapa-gobernadores.html">Ver mapa de gobernadores →</a>
+      </div>
+
+      <div class="card reveal reveal-delay-2" style="--c: var(--purple-light)">
+        <div class="icon-lit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                
+                <!-- Papeleta insertándose en la urna, con tilde -->
+                <path d="M9.5 9.5V3.5h5v6"/>
+                <!-- Cuerpo de la urna -->
+                <rect x="4" y="11" width="16" height="9.5" rx="1.6"/>
+                <!-- Ranura superior -->
+                <path d="M8 11h8"/>
+            </svg>
+        </div>
+
+        <h3 class="titulo-glow"><span style="color: #ffffff;">Mapa electoral de Córdoba Capital</span></h3>
+        <p>Resultados de gobernador y vicegobernador de Córdoba Capital, 2011–2023. Datos recogidos con un script de Python y procesados en Excel</p>
+        <a class="btn" href="mapa-electoral-cordoba-capital.html">Ver mapa electoral de Capital →</a>
+      </div>
+
+      <div class="card proximamente reveal reveal-delay-3" style="--c: var(--purple-light)">
+        <div class="icon-lit">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 9h10M7 13h6"/><path d="M8 21h8"/></svg>
+        </div>
+
+        <span class="badge-proximamente">Próximamente</span>
+        <h3 class="titulo-glow"><span style="color: #fcfcfc;">Monitor de noticias</span></h3>
+        <p>Proyecto en desarrollo para seguir y analizar noticias de temas políticos y de gestión pública.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCIA ============ -->
+<section class="experiencia" id="experiencia">
+  <div class="wrap">
+    <h2 class="reveal"><span class="acento">Experiencia</span></h2>
+    <div class="timeline">
+
+      <div class="timeline-item reveal" style="--dot: #7C3AED">
+        <span class="fecha">2019 – Presente</span>
+        <h3>Diseñadora gráfica y community manager freelance</h3>
+        <p class="lugar">Trabajo independiente</p>
+        <ul>
+          <li>Diseño de placas, copys y material gráfico con criterio político y de comunicación institucional.</li>
+          <li>Edición de videos, reels y YouTube Shorts, incluyendo entrevistas a figuras políticas.</li>
+          <li>Gestión de cuentas de redes sociales y estrategia de contenidos.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item reveal" style="--dot: #7B35E8">
+        <span class="fecha"><span class="fecha-grad">Actualidad</span> <span class="tag-actual">En curso</span></span>
+        <h3>Gestión de cuentas y proyectos</h3>
+        <p class="lugar">Trabajos independientes</p>
+        <ul>
+          <li>Trabajo con fundación: diseño de placas, redacción de copys, edición de video y administración de redes sociales.</li>
+          <li>Gestión de cuenta de turismo: contenido, diseño y comunicación.</li>
+          <li>Organización de proyectos para un project manager español con múltiples iniciativas en curso.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item reveal" style="--dot: #7A31E2">
+        <span class="fecha">Febrero 2025 – Octubre 2026</span>
+        <h3>Asesora legislativa</h3>
+        <p class="lugar">Concejo Deliberante de la Ciudad de Córdoba</p>
+        <ul>
+          <li>Estrategias de comunicación institucional y política.</li>
+          <li>Desarrollo de herramientas electorales y plataformas de análisis territorial y datos por seccional.</li>
+          <li>Participación en el diseño de proyectos legislativos: investigación, análisis y redacción de informes y documentación.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item reveal" style="--dot: #7F2CD9">
+        <span class="fecha">Diciembre 2023 – Febrero 2025</span>
+        <h3>Comunicación Política y Relaciones Institucionales</h3>
+        <p class="lugar">Secretaría de Integración Regional y Vinculación Institucional, Municipalidad de Córdoba</p>
+        <ul>
+          <li>Organización del trabajo de la secretaría para garantizar el cumplimiento de sus objetivos.</li>
+          <li>Coordinación de actividades con cónsules, embajadores, intendentes y delegaciones nacionales e internacionales.</li>
+          <li>Estrategias de comunicación institucional y política.</li>
+        </ul>
+      </div>
+      <div class="timeline-item reveal" style="--dot: #8627CE">
+        <span class="fecha">Marzo 2022 – Diciembre 2023</span>
+        <h3>Asesora legislativa</h3>
+        <p class="lugar">Legislatura de la Provincia de Córdoba</p>
+        <ul>
+          <li>Estrategias de comunicación institucional y política.</li>
+          <li>Desarrollo y mantenimiento del sitio web (HTML y CSS) y diseño gráfico institucional.</li>
+          <li>Participación en el diseño de proyectos legislativos: investigación, análisis y redacción de informes y documentación.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CÓMO TRABAJO ============ -->
+<section>
+  <div class="wrap">
+    <h2 class="reveal">Cómo <span class="acento">trabajo</span></h2>
+    <div class="proceso">
+      <div class="paso reveal">
+        <div class="icon-lit">
+          <svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <h3>Entender</h3>
+        <p>Objetivos, público y contexto antes de producir nada.</p>
+      </div>
+      <div class="paso reveal reveal-delay-1">
+        <div class="icon-lit">
+          <svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg>
+        </div>
+        <h3>Diseñar</h3>
+        <p>Mensajes, guiones y piezas que se entiendan a primera vista.</p>
+      </div>
+      <div class="paso reveal reveal-delay-2">
+        <div class="icon-lit">
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>
+        </div>
+        <h3>Producir</h3>
+        <p>Edición, placas y contenido en los formatos que cada red necesita.</p>
+      </div>
+      <div class="paso reveal reveal-delay-3">
+        <div class="icon-lit">
+          <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+        </div>
+        <h3>Medir</h3>
+        <p>Datos y seguimiento para ajustar lo que funciona.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FORMACIÓN ============ -->
+<section class="formacion" id="formacion">
+  <div class="wrap">
+    <h2 class="reveal"><span class="acento">Formación</span></h2>
+    <div class="formacion-grid">
+
+      <div class="edu-card reveal" style="--c: var(--blue)">
+        <span class="fecha">2018 – Actualidad</span>
+        <h3>Licenciatura en Ciencia Política</h3>
+        <p>Universidad Nacional de Córdoba (UNC). Tesista.</p>
+      </div>
+
+      <div class="edu-card reveal reveal-delay-1" style="--c: var(--teal)">
+        <span class="fecha">2022 – 2024</span>
+        <h3>Ayudante alumna, Cátedra Análisis Político</h3>
+        <p>Universidad Nacional de Córdoba (UNC).</p>
+      </div>
+
+      <div class="edu-card reveal reveal-delay-2" style="--c: var(--purple-light)">
+        <span class="fecha">Investigación</span>
+        <h3>Proyectos de investigación</h3>
+        <p>Participación en proyectos de investigación en ciencia política.</p>
+      </div>
+
+    </div>
+    <p class="idiomas reveal">&#x1F310Idiomas: <strong>Inglés avanzado</strong></p>
+  </div>
+</section>
+
+<!-- ============ CONTACTO ============ -->
+<section id="contacto" style="padding-top: 40px;">
+  <div class="wrap">
+    <div class="cta reveal">
+      <div>
+        <h2>Hablemos de<br><span class="acento">tu proyecto</span></h2>
+        <p>Comunicación, diseño o datos. Estoy abierta a nuevas colaboraciones.</p>
+      </div>
+      <div class="cta-links">
+        <a class="btn" href="mailto:mcandelariavillalba@gmail.com">✉ Enviar email</a>
+        <a class="btn" href="https://wa.me/549387154199472" target="_blank" rel="noopener">✦ WhatsApp</a>
+        <a class="sec" href="https://canva.link/ufjcw7etsl8ay0o" target="_blank" rel="noopener">Ver portfolio completo →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#">Candelaria <span>Villalba</span></a>
+        <p>Comunicación política, diseño gráfico y ciencia de datos desde Córdoba, Argentina.</p>
+      </div>
+      <div>
+        <h4>Secciones</h4>
+        <a href="#sobre">Sobre mí</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#proyectos">Proyectos</a>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <a href="mailto:mcandelariavillalba@gmail.com">Email</a>
+        <a href="https://wa.me/549387154199472" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+    <p class="copy">© 2026 Candelaria Villalba · Córdoba, Argentina</p>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  // Línea de tiempo: cada ítem aparece recién cuando llegás a él (uno por uno)
+  const tlObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add("visible"), i * 250);
+        tlObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll(".timeline-item").forEach((el) => tlObserver.observe(el));
+
+  document.querySelectorAll(".reveal:not(.timeline-item)").forEach((el) => observer.observe(el));
+  
+  // Contador animado de los números destacados
+  
+  const countObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const end = +el.dataset.count;
+      const prefix = el.dataset.prefix || "";
+      const suffix = el.dataset.suffix || "";
+      const duration = 2000; // milisegundos
+      const start = performance.now();
+
+      el.style.opacity = 1; // aparece de a poco
+
+      function tick(now) {
+        const p = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 3); // arranca rápido y frena al final
+        el.textContent = prefix + Math.round(end * eased) + suffix;
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+      countObserver.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll(".stat-num[data-count]").forEach((el) => {
+    el.style.opacity = 0;
+    el.textContent = (el.dataset.prefix || "") + "0" + (el.dataset.suffix || "");
+    countObserver.observe(el);
+  });
+</script>
+
+</body>
+</html>

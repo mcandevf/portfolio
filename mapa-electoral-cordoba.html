@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%237c5cf0'/%3E%3Cstop offset='50%25' stop-color='%23a78bfa'/%3E%3Cstop offset='100%25' stop-color='%2360a5fa'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial Narrow,Arial,Helvetica,sans-serif' font-weight='900' font-size='36' fill='url(%23g)' stroke='url(%23g)' stroke-width='1'%3ECV%3C/text%3E%3C/svg%3E">
+<title>Mapa electoral de Córdoba | Candelaria Villalba</title>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --border: #1e3a5f;
+    --accent: #00d4ff;
+    --accent2: #0066cc;
+    --text: #e8eaf0;
+    --text-muted: #8892a4;
+    --prov-base: #1a3a5c;
+    --prov-hover: #2563a8;
+    /* Variables que usa el resto del CSS y no estaban definidas */
+    --line: rgba(167,139,250,0.22);
+    --muted: #8892a4;
+    --surface-2: #1a2235;
+    --grad: linear-gradient(90deg, #7C3AED 0%, #7A2FE0 40%, #8A24C8 75%, #A21CAF 100%);
+    --purple: #8b5cf6;
+    --purple-light: #c4b5fd;
+    --coral: #fb7185;
+    --teal: #2dd4bf;
+    --blue: #60a5fa;
+    --amber: #f6c05b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+  }
+  /* Gradiente de luz fijo: los bloques transparentes lo muestran continuo */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(60% 45% at 85% 10%, rgba(139,92,246,0.30), transparent 70%),
+      radial-gradient(50% 40% at 10% 45%, rgba(96,165,250,0.16), transparent 70%),
+      radial-gradient(60% 45% at 80% 85%, rgba(139,92,246,0.22), transparent 70%),
+      radial-gradient(45% 35% at 15% 100%, rgba(167,139,250,0.14), transparent 70%);
+  }
+  a { color: inherit; }
+
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 6%; }
+  section { padding: 100px 0; }
+
+  h1, h2, h3 { font-weight: 800; line-height: 1.12; }
+  h2 {
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    text-align: center;
+    margin-bottom: 52px;
+  }
+
+  h3 {
+    font-family: "Google Sans", "Segoe UI", system-ui, sans-serif;
+    font-style: normal;
+    font-weight: 600;
+  }
+
+  /* Acento con degradado (títulos y nombre) */
+  .acento {
+    background: var(--grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  /* ---------- Animación al hacer scroll ---------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+  .reveal-delay-1 { transition-delay: 0.15s; }
+  .reveal-delay-2 { transition-delay: 0.3s; }
+  .reveal-delay-3 { transition-delay: 0.45s; }
+
+  /* ---------- Botones ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border: 2px solid transparent;
+    background:
+      linear-gradient(var(--surface-2), var(--surface-2)) padding-box,
+      var(--grad) border-box;
+    color: var(--text);
+    transition: all 0.3s ease;
+  }
+  .btn:hover { 
+    background: var(--grad);
+    background-origin: border-box; }
+  .btn.primary {
+    background: var(--grad);
+    background-origin: border-box;
+    border-color: transparent;
+    color: #fff;
+  }
+  .btn.primary:hover { 
+     background:
+      linear-gradient(#0b0b12, #0b0b12) padding-box,
+      var(--grad) border-box;
+    border: 2px solid transparent;
+    color: #f2f2f7;
+    filter: none; }
+  .btn-row { display: flex; gap: 14px; flex-wrap: wrap; }
+
+
+/* Al pasar el mouse por "Contacto", "Ver proyectos" toma el estilo de Contacto en reposo */
+  .btn-row:has(.btn:not(.primary):hover) .btn.primary {
+    background:
+      linear-gradient(var(--surface-2), var(--surface-2)) padding-box,
+      var(--grad) border-box;
+    border: 2px solid transparent;
+    color: var(--text);
+  }
+
+  /* ---------- Nav ---------- */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(11,11,18,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+    gap: 20px;
+  }
+  .logo { font-weight: 800; font-size: 1.05rem; text-decoration: none; letter-spacing: -0.02em; }
+  .logo span { color: var(--purple-light); }
+  .nav-links { display: flex; gap: 28px; font-size: 0.9rem; color: var(--muted); }
+  .nav-links a { text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: #b67bed; }
+  .nav-btn {
+    padding: 7px 16px;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    background: var(--grad);
+    background-origin: border-box;
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .nav-btn:hover {
+    background:
+      linear-gradient(#0b0b12, #0b0b12) padding-box,
+      var(--grad) border-box;
+    border: 2px solid transparent;
+    color: #f2f2f7;
+    filter: none;
+  }
+  /* ---------- Hero ---------- */
+  .hero { padding: 90px 0 50px; }
+  .hero h1 {
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    letter-spacing: 0.03em;
+    line-height: 1;
+    margin-bottom: 24px;
+  }
+  .hero h1 .acento { display: block; }
+  .hero .tagline { font-size: 1.15rem; color: var(--muted); max-width: 640px; margin-bottom: 14px; }
+  .hero .meta { font-size: 0.9rem; color: var(--muted); margin-bottom: 34px; }
+
+  
+  /* ---------- Página de proyecto ---------- */
+  .back { display: inline-block; margin-bottom: 36px; color: var(--muted); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+  .back:hover { color: #b67bed; }
+  .proyecto-hero { padding: 80px 0 100px; }
+  .proyecto-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .proyecto-hero h1 {
+    font-size: 79px;
+    letter-spacing: 0.02em;
+    line-height: 1.05;
+  }
+  .proyecto-hero .intro { font-size: 20px; color: var(--muted); margin-bottom: 14px; }
+  .proyecto-hero .intro:last-child { margin-bottom: 0; }
+  .proyecto-hero .intro strong { color: var(--text); font-weight: 600; }
+  .proyecto-hero .btn-row { margin-top: 48px; }
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .proyecto-grid { grid-template-columns: 1fr; gap: 28px; }
+    .foot-grid { grid-template-columns: 1fr; text-align: center; }
+  }
+
+  /* ---------- Qué vas a encontrar / Qué podés hacer ---------- */
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  gap: 48px;
+  align-items: start;
+}
+.info-divider { align-self: stretch; background: var(--line); }
+.info-grid h3 {
+  font-family: inherit;      /* misma letra que el h1 */
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  font-size: 50px;
+  margin-bottom: 14px;
+}
+.info-grid p { color: var(--muted); font-size: 1.02rem; }
+.cierre {
+  max-width: 760px;
+  margin: 100px auto 0;
+  padding: 36px 40px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(139,92,246,0.20), transparent 65%),
+    linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01) 45%, rgba(139,92,246,0.05)),
+    rgba(8,10,20,0.38);
+  border: 1px solid rgba(255,255,255,0.11);
+  border-radius: 20px;
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  box-shadow:
+    0 10px 34px rgba(0,0,0,0.35),
+    inset 0 1px 0 rgba(255,255,255,0.12),
+    inset 0 -1px 0 rgba(255,255,255,0.03);
+  text-align: center;
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--muted);
+}
+.cierre b { color: var(--text); }
+@media (max-width: 900px) {
+  .info-grid { grid-template-columns: 1fr; gap: 28px; }
+  .info-divider { width: 100%; height: 1px; }
+}
+.proyecto-hero .btn-row .btn {
+  font-family: inherit;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  font-size: 1.05rem;
+  padding: 16px 36px;
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(124,58,237,0.35);
+}
+.proyecto-hero .btn-row .btn:hover { box-shadow: none; }
+
+@media (max-width: 700px) {
+  .proyecto-hero { padding: 50px 0 60px; }
+  .proyecto-hero .btn-row .btn { width: 100%; justify-content: center; }
+  .cierre { margin-top: 50px; padding-top: 30px; font-size: 1.05rem; }
+}
+
+.icon-lit {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 20px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, rgba(255,255,255,0.10), rgba(255,255,255,0.01) 60%);
+  border: 1px solid rgba(196,181,253,0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.20),
+    inset 0 -10px 18px rgba(0,0,0,0.35),
+    0 12px 28px rgba(139,92,246,0.28);
+}
+.icon-lit svg {
+  width: 36px;
+  height: 36px;
+  fill: none;
+  stroke: url(#luz);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+</style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="luz" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="24" y2="24">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="40%" stop-color="#7A2FE0"/>
+      <stop offset="75%" stop-color="#8A24C8"/>
+      <stop offset="100%" stop-color="#A21CAF"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<!-- ============ NAV ============ -->
+<nav>
+  <div class="wrap">
+    <a class="logo" href="index.html">Candelaria <span>Villalba</span></a>
+    <div class="nav-links">
+      <a href="index.html#sobre">Sobre mí</a>
+      <a href="index.html#servicios">Servicios</a>
+      <a href="index.html#proyectos">Proyectos</a>
+      <a href="index.html#experiencia">Experiencia</a>
+      <a href="index.html#formacion">Formación</a>
+    </div>
+    <a class="nav-btn" href="index.html#contacto">Contacto</a>
+  </div>
+</nav>
+
+<!-- ============ INTRO DEL PROYECTO ============ -->
+
+<header class="proyecto-hero">
+  <div class="wrap reveal">
+    <a class="back" href="index.html#proyectos">← Volver a proyectos</a>
+    <div class="proyecto-grid">
+      <h1><span class="acento">Mapa electoral de Córdoba</span></h1>
+      <div>
+        <p class="intro">Realicé un relevamiento de los resultados electorales de gobernador y vicegobernador de la provincia de Córdoba, entre 2011 y 2023, utilizando <strong>Python</strong> y <strong>Excel</strong>.</p>
+        <p class="intro">Reuní todos los datos en un solo lugar para poder visualizarlos de manera <strong>interactiva</strong> y explorar cómo votó cada circuito en el período mencionado.</p>
+      </div>
+    </div>
+    <div class="btn-row">
+
+      <!-- URL del mapa publicado en GitHub -->
+
+      <a class="btn primary" href="https://mcandevf.github.io/mapa-electoral-cordoba/" target="_blank" rel="noopener">Ver mapa →</a>
+    </div>
+  </div>
+</header>
+
+  <!-- ============ QUÉ VAS A ENCONTRAR ============ -->
+
+  <section style="padding-top: 90px;">
+    <div class="wrap">
+      <div class="info-grid">
+        <div class="reveal">
+          <div class="reveal">
+            <div class="icon-lit">
+
+              <!-- lupa: "encontrar" -->
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+            </div>
+
+            <h3 style="text-align: center; font-size: 50px;"><span class="acento">¿Qué vas a encontrar?</span></h3>
+            <p style="text-align: center; font-size: 19px; padding-top: 10px;">Todos los resultados de las elecciones de 2011 a 2025 a Vicegobernador y Gobernador de la Provincia de Córdoba</p>
+          </div>
+        </div>
+        <div class="info-divider"></div>
+        <div class="reveal reveal-delay-1">
+          <div class="icon-lit">
+            <svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+          </div>
+          <h3 style="text-align: center; font-size: 50px;"><span class="acento">¿Qué podés hacer con esto?</span></h3>
+          <p style="text-align: center; font-size: 21px; padding-top: 10px;">Podés filtrar la información, hacer tablas comparativas y exportar todos tus trabajos</p>
+        </div>
+      </div>  
+
+      <!-- cierra info-grid -->
+
+      <p class="cierre reveal" style="color:rgb(199, 199, 199)">Este fue el primer proyecto que realicé en un intento de comprender cómo vota Córdoba Capital. Pero, como siempre digo,<b><em> la política no es aritmética.</em></b><br><br> Esto nos sirve para jugar con los datos, explorar tendencias, poner a prueba hipótesis y proyectar distintos escenarios.</p>
+    </div>  <!-- cierra wrap -->
+  </section>
+
+
+<footer>
+  <div class="wrap">
+    <p class="copy" style="color: rgb(218, 218, 218); text-align: center;">© 2026 Candelaria Villalba · Córdoba, Argentina</p>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+</script>
+
+</body>
+</html>
